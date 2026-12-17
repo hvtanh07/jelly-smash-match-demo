@@ -303,7 +303,6 @@ function clearGroups(G){
     G.events.push({type:'match',color:g.color,n,ammo,bonus,combo,chain:G.chain,special,at,praise:praise(n),cells:g.cells.map(x=>x.slice())});
   }
   gravity(G);
-  spawnKey(G);
   G.state='fall';G.timer=+G.lv.FallSeconds||0;
 }
 /* Cubes fall inside each column, through missing cells (#) above the column's first cell.
@@ -540,7 +539,8 @@ export function step(G,dt){
         if(g.length&&!G.initialFall)startHold(G,g);
         else{G.initialFall=false;
           if(!findMove(G)){reshuffle(G);G.stats.reshuffles++;G.events.push({type:'reshuffle'});}
-          ensureGoodMove(G,true);G.state='idle';}
+          ensureGoodMove(G,true);G.state='idle';
+          spawnKey(G);}   // the new key jumps onto a cube already on the board once everything has landed
       }
     }
   }
